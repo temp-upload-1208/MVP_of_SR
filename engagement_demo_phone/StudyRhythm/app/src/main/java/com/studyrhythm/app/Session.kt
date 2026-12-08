@@ -42,7 +42,8 @@ object Session {
     /** 설정's 문제 분석 보기 (2026-12-07, the user: "설정에서 문제 분석 보기 란에서 체크박스로 두고, 이를 해제하면 애초에
      *  카드가 안보이게 해줘. 그리고 캡처와 관련해서 실행도 하지 말고"): on, the problems are kept and captured and 문제 분석
      *  shows them; off, the server is told with every look not to keep any (Server.kt: "solving"), no burst is asked for,
-     *  and the tab is not there. The gaze on the text is judged either way - the score needs it.
+     *  and the tab is not there. The problems themselves are judged either way: under D-FINE the server still finds their
+     *  boxes and the score is made of the gaze in them (2026-12-08) - off means no picture, no capture, no tab.
      *  Off by default (2026-12-08): the capture and the 문제 분석 tab are outside the MVP, so they run only once turned on
      *  in 설정. */
     @Volatile

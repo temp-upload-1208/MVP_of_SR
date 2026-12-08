@@ -28,7 +28,7 @@ user: "OCR 기반인지, SAM 기반인지 rule base 기반인지 .. 이거를 �
   "det"    As "ft", the problem at the gaze found by a detector fine-tuned for it instead (server_ocr/detector.py: D-FINE
            nano, Apache-2.0 - 2026-12-06 night; Ultralytics' YOLO, which the user asked for, is AGPL). Taught on drawn
            sheets only: not tried on the glasses' picture.
-  Under "ft" and "det", while problems are solved, the work the score is made of is the problems the model found and
+  Under "ft" and "det" (solved or not: 2026-12-08), the work the score is made of is the problems the model found and
   no other print: Mark.on is the share of the gaze in a recognised problem's region (target.within(), on the sheet; 0 on
   a screen, and before the first problem is recognised) - 2026-12-06 night, the user: "sam ft, 디텍션 등을 통해
   문제구역 후보를 선정하고, 그 구역에서 1.2초가 지나면 문제로 인식 후, 그 roi상에 초점이 머무르면 몰입도 상승으로
@@ -56,8 +56,11 @@ Not all text in sight counts, though: only the target's (target.py) - the sheet 
 seconds on text), and the same sheet's further text as the gaze comes to it. A phone in the hand, a book beside, a screen
 behind are text as well, and looking at them is looking away from the work: the gaze there counts as off the text. Until
 there is a target, any text counts. (Each look keeps both: Mark.on, the target's text, which is what the score is made of,
-and Mark.raw, any text.) Only while problems are being solved (Reading.solving, the program's 문제풀이 box; off when it
-starts) is anything kept of the sheet's problems (below). course() says how the reading went either way.
+and Mark.raw, any text.) Under "ft", "det" the problems are recognised whether or not they are being solved
+(Reading.solving, the program's 문제풀이 box - the phone's 문제 분석 보기, off by default): the score is made of the gaze in
+their regions either way (2026-12-08). Only while they are being solved are their pictures held and chosen (hold(),
+choose()) and anything captured; under the other ways nothing is kept of the sheet's problems unless they are (below).
+course() says how the reading went either way.
 
 What live.py makes part of the engagement score is how settled the gaze is on the text (settled()): a level 0-1 that
 rises along a logarithmic curve while the gaze is on text - quickly at first: 40 % after two seconds, 60 % after four, all
@@ -655,7 +658,9 @@ class Reading:
         return remote if remote is not None and remote.ready else self.ocr
 
     def solve(self, on):
-        """문제풀이 on or off. Off, nothing is kept of the problems: whether the gaze is on the target's text is all that is asked."""
+        """문제풀이 on or off. Off, no picture is kept of the problems and nothing is captured. Under "ft", "det" their
+        regions are still recognised and the gaze in them is what the score is made of (2026-12-08); under the other ways,
+        whether the gaze is on the target's text is all that is asked then."""
         self.solving = bool(on)
         if not self.solving:
             self.finish(self.current)
@@ -880,11 +885,12 @@ class Reading:
             on = float(np.mean((near | goal.within(gaze, reach)) & goal.inside(gaze, reach)))     # too faint for the search
         else:                                               # no sheet yet: any print counts
             on = raw
-        regional = self.solving and self.cutter is not None # "ft-SAM", "D-FINE": the problems are the model's regions, the
-        surface = None                                      # text only helps (see the top); the paper model is the gate on
-                                                            # candidates there, always since 2026-12-07 (server_ocr/judging.py)
+        regional = self.cutter is not None                  # "ft-SAM", "D-FINE": the problems are the model's regions, the
+        surface = None                                      # text only helps (see the top) - solving or not, since 2026-12-08
+                                                            # (solving keeps their pictures: hold()); the paper model is the
+                                                            # gate on candidates there under "ft" (server_ocr/judging.py)
         asked = self.paper is not None and (on > 0 or raw > 0 or self.show or regional)
-        if asked and regional and goal.ready and self.solving and goal.at(middle, reach, self.current) is not None:
+        if asked and regional and goal.ready and goal.at(middle, reach, self.current) is not None:
             asked = False                                   # (under "ft", "det": only while the gaze is at no recognised
                                                             # problem, where a candidate may be taken)
         if asked:                                           # under "sam": what the gaze is on,
@@ -900,9 +906,9 @@ class Reading:
         self.faced, self.aimed = (t, surface), (t, (float(middle[0]), float(middle[1])))
         with self.lock:
             self.trail.append((t, float(middle[0]), float(middle[1]), goal.where if goal.ready else False, goal))
-        if goal.ready and self.solving and not off:
-            key = self.gazed = goal.at(middle, reach, self.current)
-            shown = goal.shown()
+        if goal.ready and (self.solving or regional) and not off:      # (under "ft", "det" the problems are told solving
+            key = self.gazed = goal.at(middle, reach, self.current)     # or not - the score is made of them; solving
+            shown = goal.shown()                            # only keeps their pictures: hold() - 2026-12-08)
             if self.come(key, t):                           # at another problem now (the gaze DWELL seconds in its region)
                 self.remember(link, key, t, None, middle, dict(shown[1]).get(key) if shown else None)
                 self.checked = 0.0
@@ -910,7 +916,11 @@ class Reading:
                 self.inquire(link, t, frame, gray, picture, middle, t, surface, key)       # under "sam": is it that problem
                                                             # still, or was the page turned where it lay (region())
             self.dwell(link, t, middle, reach)              # a region the gaze has come to: a problem after DWELL seconds
-            self.hold(link, t, picture if picture is not None else self.pixels(frame, "rgb24"), gray, middle, key, shown)
+            if self.solving:
+                self.hold(link, t, picture if picture is not None else self.pixels(frame, "rgb24"), gray, middle, key, shown)
+            else:
+                with self.grip:
+                    self.shots.clear()
         else:
             self.maybe = None
             with self.grip:
@@ -1015,7 +1025,8 @@ class Reading:
                 if key is None:
                     return
                 goal.add(key, found.box, maybe.where)
-                self.later(self.first, key, found, maybe.t)
+                if self.solving:                            # (its picture: only while problems are solved - 2026-12-08)
+                    self.later(self.first, key, found, maybe.t)
             elif self.cutter is not None:                   # "ft", "det": a known problem the model cut again beside where
                 goal.put(key, found.box, maybe.where)       # the sheet's place put it - its region is where the model sees it
             with self.lock:
@@ -1380,7 +1391,7 @@ class Reading:
                                                             # 그 적용되어야 하는데")
             if surface is not None:
                 quads = quads[surface.holds(quads)]         # what is printed on that sheet, and nothing beside or behind it
-            regional = self.solving and self.cutter is not None            # "ft", "det": the model's region or none
+            regional = self.cutter is not None              # "ft", "det": the model's region or none (solving or not)
             found = roi(picture, quads, middle, self.cutter, strict=regional)
             if found is not None and surface is not None and surface.covers(found.box) < ON_SURFACE:
                 found = None                                # a region reaching off that sheet (a window and the screen around
@@ -1429,7 +1440,7 @@ class Reading:
             if whose is None:                               # other text: never the target's
                 self.wait, self.resting = t + FOREIGN, None
                 return
-            if not self.solving:
+            if not (self.solving or regional):              # (under "ft", "det" the problems are told either way: 2026-12-08)
                 return
             key = goal.match(found.box, where)
             if expect is not None and not turned:           # asked whether a known problem is still that one: nothing

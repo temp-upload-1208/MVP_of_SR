@@ -59,7 +59,7 @@ class Server(context: Context, test: String? = null) : Judge {
         val way = Session.method                            // 설정's 인식 방식: OCR, SAM, ft-SAM, D-FINE or 룰
         val paper = way == "sam" || way == "ft"             // (ft-SAM: the paper model as under SAM. D-FINE: not asked -
                                                             // the detector alone, 2026-12-08 - and the problems' regions by
-        val solving = Session.solve                         // 설정's 문제 분석 보기: off, no problem is kept or captured
+        val solving = Session.solve                         // 설정's 문제 분석 보기: off, no picture is kept or captured
         val meta = JSONObject().put("t", ask.t).put("gaze", gaze).put("solving", solving).put("quick", way == "rule")     // a
             .put("surface", paper).put("learnt", if (way == "det") "det" else way == "ft")      // fine-tuned model: ft-SAM's,
             .put("models", if (way == "ft" || way == "det") Session.models else "v1")      // or the detector's - "det", 2026-12-06

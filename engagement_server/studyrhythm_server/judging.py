@@ -22,7 +22,8 @@ session (the sheet, its problems, the picture held of the problem the wearer is 
 
     request   t           the picture's phone time
               gaze        [[phone time, x, y, worn]] the gaze samples around it (reading.NEAR)
-              solving     문제풀이: problems are kept (reading.Reading.solving)
+              solving     문제풀이: the problems' pictures are held and captured (reading.Reading.solving). Under learnt
+                          "ft", "det" the problems themselves are recognised either way (2026-12-08)
               quick       the gaze is judged by rule (rules.py) instead of against the lines found ("룰 판단")
               surface     the sheet is told by the paper model as well ("서버 SAM": paper.py, reading.py "Which sheet");
                           left out - a program from before 2026-12-05 - or false: by the lines of text alone, as before.
@@ -218,7 +219,7 @@ class Judge(reading.Reading):
             if new:
                 self.tell("problem", key=key, text=problem.text, sure=round(float(problem.sure), 3), seen=problem.seen)
                 try:                                        # (for 캡처 상황: what was recognised as this problem)
-                    if getattr(self, "views", True):
+                    if self.solving and getattr(self, "views", True):
                         image = reading.thumb(found.cut, reading.SMALL)
                         self.tell("seen", image.tobytes(), key=key, w=image.width, h=image.height)
                 except Exception as error:                  # noqa: BLE001 - the problem is known without its picture
@@ -371,8 +372,8 @@ class Judge(reading.Reading):
     def sheeted(self, picture, goal, where):
         """What was taken for the sheet, cut from the picture it was taken (or grew) in: told for 캡처 상황."""
         try:
-            if not getattr(self, "views", True):            # (the program shows no 캡처 상황: look())
-                return
+            if not self.solving or not getattr(self, "views", True):       # (problems not solved, or the program shows
+                return                                      # no 캡처 상황: look())
             with goal.lock:
                 box = goal.box
             if box is None:

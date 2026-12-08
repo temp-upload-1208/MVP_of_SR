@@ -114,7 +114,7 @@ _tools\android-sdk\platform-tools\adb.exe install -r StudyRhythm.apk
 
 다음은 이 앱에 남아 있지만 **초기 프로토타입 단계의 코드이며, 최종 MVP 범위에 포함하지 않습니다.**
 
-- **[문제 분석] 탭** — 몰입도가 떨어진 문제의 사진, 저장하기 · 저장한 문제(앱 안의 `files/saved_problems`), AI 분석(문제 유형 분석 · 학습 전략). 코드: `core/Problems.kt`, `core/Coach.kt`의 문제 분석 리포트, `MainActivity.kt`의 문제 분석 페이지. 설정의 **문제 분석 보기**가 기본 꺼짐이라 기본 상태에서는 탭도 캡처도 없고 MVP 기능만 동작하며, 켜야 둘 다 나타남
+- **[문제 분석] 탭** — 몰입도가 떨어진 문제의 사진, 저장하기 · 저장한 문제(앱 안의 `files/saved_problems`), AI 분석(문제 유형 분석 · 학습 전략). 코드: `core/Problems.kt`, `core/Coach.kt`의 문제 분석 리포트, `MainActivity.kt`의 문제 분석 페이지. 설정의 **문제 분석 보기**가 기본 꺼짐이라 기본 상태에서는 탭도 캡처도 없음. 문제 영역 인식(D-FINE)과 문제 위 시선 판정은 이 설정과 상관없이 동작하고, 켜면 문제 사진 캡처와 탭이 더해짐
 - **인식 방식의 ft-SAM · OCR · 규칙기반** — 설정의 선택지로 남아 있음. 기본값과 MVP는 D-FINE
 - **문제 사진을 언어 모델에 보내는 입력** — `Writer.kt`의 `pictures`와 `MainActivity.kt`의 사진 판독 질문. 문제 분석에서만 쓰이고, AI 학습 리포트는 사진 없이 통계 문장만 보냄
 - **`build.cmd lean`** → `StudyRhythm_lean.apk`: 서버에 연결하지 않고 눈 특징만으로 재는 실험용 빌드 (문제 영역 인식 없음, `core/Edition.kt`)
