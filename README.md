@@ -14,6 +14,12 @@ AI 글라스(Pupil Labs Neon)를 쓰고 공부하는 동안 **지금 얼마나 �
 - **기기**: Pupil Labs Neon — 글라스를 꽂은 스마트폰에서 Neon Companion 앱과 함께 실행
 - **외부 유료 API 없음**: 앱과 서버는 같은 망 안에서만 통신하고, 실행 중 인터넷에서 받거나 보내는 것이 없음
 
+## 작동 시연 영상
+
+이 MVP는 AI 글라스(Pupil Labs Neon)와 GPU 추론 서버가 있어야 돌아가므로, 실제 기기로 작동하는 모습을 녹화한 영상을 함께 둡니다.
+
+- **몰입도 추정 데모 영상** (mp4, 약 94 MB) → [releases/download/v1.0-mvp/demo_engagement_estimation_20261208.mp4](https://github.com/temp-upload-1208/MVP_of_SR/releases/download/v1.0-mvp/demo_engagement_estimation_20261208.mp4) — 저장소의 [Releases](https://github.com/temp-upload-1208/MVP_of_SR/releases) 페이지에서도 받을 수 있음
+
 ## 핵심 기능
 
 1. **타이머 조작 없는 순공시간 자동 측정** — 글라스를 쓰면 세션이 저절로 시작되고, 집중한 시간만 순공시간으로 쌓임
