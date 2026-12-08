@@ -31,7 +31,7 @@
 
 - D-FINE nano(COCO 사전학습 `ustc-community/dfine-nano-coco`, Apache-2.0)를 합성 문제지로 직접 fine-tuning — 아래 "문제 인식 모델 학습"
 - 장면(640 × 640)에서 문제 · 지문 상자를 찾고, 시선이 든 가장 확실한 상자를 "지금 풀고 있는 문제"로 삼음. 시선이 그 상자 안에 머문 비율이 ①의 "문제 위 시선"이 됨 — 앱 설정의 문제 분석 보기와 상관없이 늘 동작
-- 문제 상자는 D-FINE 혼자 정함. D-FINE 방식에서는 종이 판별 모델(SAM 2.1, 아래 "MVP 범위 밖의 코드")을 묻지 않음. PP-OCRv5(`ocr.py`)는 글줄 위치를 찾는 보조 처리로 함께 돎 — 시트가 화면 어디에 있는지 따라가고, 문제의 글을 읽는 데 씀
+- 문제 상자는 D-FINE 혼자 정함. D-FINE 방식에서는 종이 판별 모델(SAM 2.1, 아래 "MVP 범위 밖의 코드")을 묻지 않음
 
 ### ③ 리포트 생성 (서버: `studyrhythm_server/vlm.py`)
 
@@ -160,6 +160,6 @@ cd ..
 | **문제 캡처와 문제별 AI 분석** ([문제 분석] 탭) — 몰입도가 떨어진 문제의 사진을 서버가 잘라 두고, 언어 모델이 그 사진을 보고 유형을 분석 | 앱 `core/Problems.kt`, `core/Coach.kt`의 문제 분석 부분, 서버 `judging.py` · `reading.py`의 캡처 부분, `film.py` · `flat.py` · `blocks.py` | 앱 설정의 **문제 분석 보기**가 기본 꺼짐이라, 기본 상태에서는 탭도 캡처도 없음. D-FINE의 문제 영역 인식과 문제 위 시선 판정(②)은 이 설정과 상관없이 늘 동작하고, 설정을 켜면 문제 사진 캡처와 탭이 더해짐 |
 | **종이 판별** — 시선이 놓인 면이 종이인지 가려 화면 위의 글을 거르던 보조 모델(SAM 2.1 Hiera-Tiny, `facebook/sam2.1-hiera-tiny`) | 서버 `paper.py`, `models/sam2_tiny` | 인식 방식 SAM · ft-SAM에서만 물음. 기본값인 D-FINE 방식에서는 묻지 않음 (모델 폴더가 있으면 시작 때 올라가기만 함) |
 | **ft-SAM** — SAM 2.1 Hiera-Tiny를 문제 구역(마스크) 자르기로 fine-tuning한 모델 | 서버 `cutter.py`, `practice_section_ft/`의 ft-SAM 학습 (`train_sheets.py`, `train_v2.py`) | 설정 "인식 방식"의 선택지로 남아 있고 학습 스크립트가 D-FINE과 함께 학습하지만, 기본값과 MVP는 D-FINE |
-| **OCR 인식 방식** — 글줄 위치만으로 문제를 가르던 초기 방식 | 앱 설정 "인식 방식"의 OCR · 규칙기반 | 선택지로만 남아 있음 (`ocr.py` 자체는 위 ②의 보조 처리로 아직 쓰임) |
+| **OCR 인식 방식** — 글줄 위치만으로 문제를 가르던 초기 방식 | 앱 설정 "인식 방식"의 OCR · 규칙기반 | 선택지로만 남아 있음. D-FINE 방식에서는 `ocr.py`를 부르지 않음 |
 | **문제 사진을 읽는 언어 모델 입력** | 서버 `vlm.py`의 사진 처리, 앱 `Writer.kt`의 `pictures` | 문제 분석 리포트에서만 쓰임. MVP의 AI 학습 리포트는 통계 문장만 보냄 |
 | 그 밖 | `build.cmd lean`(서버 없이 눈 특징만으로 재는 실험용 빌드), 서버 `models.txt`의 `deblur_nafnet`(쓰지 않는 모델) | 기본 빌드 · 기본 동작에 들어가지 않음 |

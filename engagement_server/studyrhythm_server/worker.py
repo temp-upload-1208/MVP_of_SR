@@ -1,4 +1,6 @@
-"""The server half of StudyRhythm's reading: the OCR models on this server's GPU, run by the program over SSH and spoken
+"""The server half of StudyRhythm's reading: the judge of the looks (judging.py) with the problem models and, where its
+model is here, the OCR (optional since 2026-12-08: under the programs' "D-FINE" no line of text is looked for, and the
+worker serves without models/ocr - NoText) on this server's GPU, run by the program over SSH and spoken
 to through that one connection - this process' stdin and stdout. There is no port, no service and no web interface: the
 program starts it with
 
@@ -134,30 +136,53 @@ def second(kind, version):
         return None
 
 
+class NoText:
+    """Stands in for the OCR where its model is not here (models/ocr; optional since 2026-12-08): no line of text is
+    found or read. Under "D-FINE" the judge asks for none anyway (reading.py: textless); "find" and "read" answer empty."""
+    whole = True                                            # (reading.Reading.find: the whole picture, as the OCR's)
+
+    def find(self, picture, scale=1.0):
+        import numpy as np
+        return np.zeros((0, 4, 2)), np.zeros(0)
+
+    def read(self, picture, quads):
+        return []
+
+
 def load():
-    """The two models onto the GPU, and once through them - so that the first picture does not wait for the GPU's libraries."""
+    """The models onto the GPU, and once through them - so that the first picture does not wait for the GPU's libraries."""
     global engine, judge
     started = time.perf_counter()
     try:
         import numpy as np
-        import onnxruntime as ort
-        try:
-            ort.preload_dlls()                              # CUDA and cuDNN from the environment's own packages
-        except Exception:                                   # noqa: BLE001 - run.sh has put them on the library path as well
-            pass
-        import ocr
         device = int(os.environ.get("STUDYRHYTHM_GPU", "1"))
-        ocr.PROVIDERS = [("CUDAExecutionProvider", {"device_id": device, "cudnn_conv_algo_search": "HEURISTIC",
-                                                    "arena_extend_strategy": "kSameAsRequested"}), "CPUExecutionProvider"]
-        made = ocr.Ocr(threads=4)
-        state["provider"], state["gpu"] = made.detector.get_providers()[0], device
-        blank = np.full((1200, 1600, 3), 255, np.uint8)
-        quads, _ = made.find(blank)
-        made.read(blank, np.array([[(10, 10), (330, 10), (330, 58), (10, 58)]], float))
-        engine = made
-        try:                                                # (the OCR serves without it: find and read as before)
+        state["gpu"] = device
+        made = None
+        if os.path.isdir(os.path.join(HERE, "models", "ocr")):     # the OCR, where its model is here (optional since
+            try:                                            # 2026-12-08: under "D-FINE" no line of text is looked for)
+                import onnxruntime as ort
+                try:
+                    ort.preload_dlls()                      # CUDA and cuDNN from the environment's own packages
+                except Exception:                           # noqa: BLE001 - run.sh has put them on the library path as well
+                    pass
+                import ocr
+                ocr.PROVIDERS = [("CUDAExecutionProvider", {"device_id": device, "cudnn_conv_algo_search": "HEURISTIC",
+                                                            "arena_extend_strategy": "kSameAsRequested"}), "CPUExecutionProvider"]
+                made = ocr.Ocr(threads=4)
+                state["provider"] = made.detector.get_providers()[0]
+                blank = np.full((1200, 1600, 3), 255, np.uint8)
+                quads, _ = made.find(blank)
+                made.read(blank, np.array([[(10, 10), (330, 10), (330, 58), (10, 58)]], float))
+            except Exception as error:                      # noqa: BLE001 - health says so; the judge works without it
+                made = None
+                state["failed"]["ocr"] = f"ocr: {error}"
+                log("NO OCR", traceback.format_exc())
+        else:
+            log("no OCR model (models/ocr): no line of text is found or read")
+        engine = made if made is not None else NoText()
+        try:                                                # (the worker serves without it: find and read as before)
             import judging
-            judge = judging.Judge(made, os.path.join(HERE, "logs"))
+            judge = judging.Judge(engine, os.path.join(HERE, "logs"))
             state["judge"] = True
         except Exception:                                   # noqa: BLE001 - the program judges by rule itself then
             log("NO JUDGE", traceback.format_exc())
@@ -194,7 +219,7 @@ def load():
         state["ready"] = True
         log(f"ready on {state['provider']} (GPU {device}) in {time.perf_counter() - started:.1f} s, judge {state['judge']}")
     except Exception as error:                              # noqa: BLE001 - health says so
-        state["failed"]["ocr"] = f"ocr: {error}"
+        state["failed"]["load"] = f"load: {error}"
         log("FAILED", traceback.format_exc())
 
 

@@ -31,7 +31,8 @@ session (the sheet, its problems, the picture held of the problem the wearer is 
               learnt      a problem's region is cut at the gaze by the fine-tuned model ("ft-SAM": cutter.py, reading.py
                           learnt()) in the place of the rule on the lines of text; said together with surface. Left out
                           or false, or that model not there: the rule, as before (2026-12-06). "det": the same by the
-                          fine-tuned detector instead ("D-FINE": detector.py, 2026-12-06 night)
+                          fine-tuned detector instead ("D-FINE": detector.py, 2026-12-06 night) - and no line of text
+                          is looked for or read under it (2026-12-08): the reply's raw is null, its quads empty
               models      which version of that model: "v2" - the programs' "ft-SAM v2", "D-FINE v2" (2026-12-07) -;
                           left out or "v1": the first (problem())
               show        with surface: what the model cut out under the gaze is told with every look (the reply's
@@ -427,6 +428,8 @@ class Judge(reading.Reading):
         held = self.problem(kind, str(meta.get("models") or "v1")) if kind else None       # the look names (v1 left out)
         self.held = held if held is not None and held.ready else None
         self.cutter = self.cut if self.held is not None else None
+        self.textless = kind == "det"                                   # ("det": no line of text is looked for or read -
+                                                                        # reading.py, 2026-12-08; the reply's raw is null)
         self.paper = self.model if meta.get("surface") and kind != "det" else None     # (reading.py asks it only while it
         # is there) - under "ft-SAM" as well, ALWAYS since 2026-12-07 (the user: "Sam후보 확인을 켜주고, 끄는 옵션은 없애줘 그냥 항상
         # 켜져있는거야"): there it is the gate on candidates - asked only while the gaze is at no recognised problem, a
@@ -469,7 +472,7 @@ class Judge(reading.Reading):
             del self.marks[:-MARKS]
         events, data = self.said()
         shown, gazed = seen.target, self.gazed
-        out = dict(t=mark.t, on=mark.on, raw=mark.raw, key=mark.key, current=self.current, sheet=bool(self.sheet),
+        out = dict(t=mark.t, on=mark.on, raw=None if self.textless else mark.raw, key=mark.key, current=self.current, sheet=bool(self.sheet),
                    captures=self.captures, kept=self.kept, quads=np.round(np.asarray(seen.quads, float), 1).tolist(),
                    target=None if shown is None else [[round(float(v), 1) for v in shown[0]],
                                                       [[key, [round(float(v), 1) for v in box]] for key, box in shown[1]

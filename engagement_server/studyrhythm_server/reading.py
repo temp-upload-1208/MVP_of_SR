@@ -28,6 +28,10 @@ user: "OCR 기반인지, SAM 기반인지 rule base 기반인지 .. 이거를 �
   "det"    As "ft", the problem at the gaze found by a detector fine-tuned for it instead (server_ocr/detector.py: D-FINE
            nano, Apache-2.0 - 2026-12-06 night; Ultralytics' YOLO, which the user asked for, is AGPL). Taught on drawn
            sheets only: not tried on the glasses' picture.
+           Since 2026-12-08 no line of text is looked for or read under it at all (Reading.textless: the judge says so
+           with each look): the sheet is the detector's box, a problem is named "캡처 n", print under the gaze is not
+           told (Mark.raw stays 0; the reply says null). Only the pictures of problems, while they are solved (sight()),
+           are still read.
   Under "ft" and "det" (solved or not: 2026-12-08), the work the score is made of is the problems the model found and
   no other print: Mark.on is the share of the gaze in a recognised problem's region (target.within(), on the sheet; 0 on
   a screen, and before the first problem is recognised) - 2026-12-06 night, the user: "sam ft, 디텍션 등을 통해
@@ -581,6 +585,8 @@ class Reading:
         self.method = method if method in METHODS else "server"     # how the gaze is judged to be on text (see the top)
         self.remote = None                                  # remote.Ocr: the server's OCR, while "server" is chosen
         self.solving = False                                # 문제풀이: the page's problems are read, and the one under the gaze named
+        self.textless = False                               # "det" (2026-12-08): no line of text is looked for or read - the
+                                                            # detector's boxes alone are the work (the judge says so each look)
         self.link, self.closed = None, False
         self.lock = threading.Lock()
         self.busy = False                                   # a page is being read
@@ -872,6 +878,10 @@ class Reading:
         if quick:                                           # by rule, from the light and dark around the gaze
             reach = TOLERANCE * gray.shape[1]
             hits, quads = rules.judge(gray, gaze, reach, each=True)
+        elif self.textless:                                 # "det": no lines are looked for (2026-12-08) - the detector's
+            picture = self.pixels(frame, "rgb24")           # boxes alone are the work, and print under the gaze is not told
+            reach = TOLERANCE * picture.shape[1]
+            quads, hits = np.zeros((0, 4, 2)), np.zeros(len(gaze), bool)
         else:                                               # against the lines of text found in the whole picture
             picture = self.pixels(frame, "rgb24")
             reach = TOLERANCE * picture.shape[1]
@@ -1371,7 +1381,7 @@ class Reading:
                 self.wait = t + 1.0
                 return
             reach = TOLERANCE * picture.shape[1]
-            quads, _ = self.engine.find(picture)
+            quads = np.zeros((0, 4, 2)) if self.textless else self.engine.find(picture)[0]     # ("det": no lines, 2026-12-08)
             if surface is None:
                 surface = self.surface(picture, middle, quads)      # what the gaze is on; None: not told here
                 self.heard(t, surface)
