@@ -1,0 +1,9 @@
+# 줄 끝: 소스는 어느 PC 에서 받아도 LF, 윈도 배치 파일만 CRLF.
+# (서버로 보내는 .sh 가 CRLF 이면 실행되지 않고, 한글이 든 .cmd 가 LF 이면 깨집니다.)
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.bat text eol=crlf
+*.png binary
+*.jpg binary
+*.ico binary
+*.jar binary

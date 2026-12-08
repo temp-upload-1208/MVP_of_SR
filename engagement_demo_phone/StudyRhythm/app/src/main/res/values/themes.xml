@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The four looks of the PC program's theme.py - 베이지 (the first), 퍼플, 블루, 다크 - with the same colours; the inks,
+     soft and fill colours made from them as theme.use() makes them (2026-12-04: the user asked for the themes on the phone
+     too, and a dark one on both). Chosen in 설정; the screen is made anew in it (MainActivity). -->
+<resources>
+    <style name="Theme.StudyRhythm" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="c_bg">#F6EFE6</item>
+        <item name="c_panel">#FFFDF9</item>
+        <item name="c_inset">#FBF5EC</item>
+        <item name="c_grid">#E8DCCD</item>
+        <item name="c_text">#3A332C</item>
+        <item name="c_sub">#63594F</item>
+        <item name="c_muted">#8C7F72</item>
+        <item name="c_press">#F8D3B6</item>
+        <item name="c_press_line">#E9B089</item>
+        <item name="c_brand">#35A898</item>
+        <item name="c_brand_ink">#368B7D</item>
+        <item name="c_brand_soft">#DFEFE9</item>
+        <item name="c_accent">#7A9CCB</item>
+        <item name="c_focus">#5FB47A</item>
+        <item name="c_focus_ink">#569466</item>
+        <item name="c_focus_soft">#E2F0E2</item>
+        <item name="c_away">#C8452F</item>
+        <item name="c_away_ink">#A4402E</item>
+        <item name="c_away_soft">#F6E0D9</item>
+        <item name="c_away_fill">#E1988A</item>
+        <item name="c_warn">#C28A22</item>
+        <item name="c_dark">#0B0B0B</item>
+        <item name="c_pale">#B9B0A6</item>
+        <item name="c_teal">#368578</item>
+        <item name="c_amber">#9E6A2B</item>
+        <item name="c_slate">#60728B</item>
+        <item name="c_violet">#725D94</item>
+
+        <item name="android:windowBackground">?attr/c_bg</item>
+        <item name="android:statusBarColor">?attr/c_bg</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:navigationBarColor">?attr/c_panel</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:colorAccent">?attr/c_brand</item>
+        <item name="android:colorControlActivated">?attr/c_brand</item>
+        <item name="android:colorControlNormal">?attr/c_muted</item>
+        <item name="android:textColor">?attr/c_text</item>
+        <item name="android:textColorPrimary">?attr/c_text</item>
+        <item name="android:textColorHint">?attr/c_pale</item>
+        <item name="android:forceDarkAllowed">false</item>
+    </style>
+
+    <style name="Theme.StudyRhythm.Purple">
+        <item name="c_bg">#F1ECF8</item>
+        <item name="c_panel">#FEFCFF</item>
+        <item name="c_inset">#F6F1FB</item>
+        <item name="c_grid">#DFD5EC</item>
+        <item name="c_text">#2F2937</item>
+        <item name="c_sub">#564E62</item>
+        <item name="c_muted">#7D748C</item>
+        <item name="c_press">#E2D5FA</item>
+        <item name="c_press_line">#BFA6EE</item>
+        <item name="c_brand">#7B5FD0</item>
+        <item name="c_brand_ink">#6852AA</item>
+        <item name="c_brand_soft">#E9E3F7</item>
+        <item name="c_accent">#8F9BD9</item>
+        <item name="c_focus_ink">#539169</item>
+        <item name="c_focus_soft">#E1EFE7</item>
+        <item name="c_away_ink">#A23E31</item>
+        <item name="c_away_soft">#F5DFDE</item>
+        <item name="c_away_fill">#E0978D</item>
+        <item name="c_pale">#B5ADBF</item>
+    </style>
+
+    <style name="Theme.StudyRhythm.Blue">
+        <item name="c_bg">#E6F3FA</item>
+        <item name="c_panel">#FAFDFF</item>
+        <item name="c_inset">#EEF7FC</item>
+        <item name="c_grid">#CFE2EE</item>
+        <item name="c_text">#21313B</item>
+        <item name="c_sub">#445865</item>
+        <item name="c_muted">#67808F</item>
+        <item name="c_press">#C3E4F8</item>
+        <item name="c_press_line">#88C7EE</item>
+        <item name="c_brand">#1B8FD8</item>
+        <item name="c_brand_ink">#1C78B1</item>
+        <item name="c_brand_soft">#D6EBF9</item>
+        <item name="c_accent">#55A9DA</item>
+        <item name="c_focus_ink">#50936A</item>
+        <item name="c_focus_soft">#DEF0E7</item>
+        <item name="c_away_ink">#9E4032</item>
+        <item name="c_away_soft">#F2E0DE</item>
+        <item name="c_away_fill">#DE988D</item>
+        <item name="c_pale">#A8B6C0</item>
+    </style>
+
+    <style name="Theme.StudyRhythm.Dark">
+        <item name="c_bg">#1C1A18</item>
+        <item name="c_panel">#272421</item>
+        <item name="c_inset">#2F2B28</item>
+        <item name="c_grid">#3E3934</item>
+        <item name="c_text">#EDE6DD</item>
+        <item name="c_sub">#C8BFB4</item>
+        <item name="c_muted">#A3988C</item>
+        <item name="c_press">#4D3B2E</item>
+        <item name="c_press_line">#8C6547</item>
+        <item name="c_brand">#45BFAC</item>
+        <item name="c_brand_ink">#6FC9B8</item>
+        <item name="c_brand_soft">#2C3D37</item>
+        <item name="c_accent">#88A9D6</item>
+        <item name="c_focus_ink">#82C093</item>
+        <item name="c_focus_soft">#313E31</item>
+        <item name="c_away_ink">#D16D5A</item>
+        <item name="c_away_soft">#412923</item>
+        <item name="c_away_fill">#803629</item>
+        <item name="c_pale">#7D746B</item>
+        <item name="c_teal">#6CBBAD</item>
+        <item name="c_amber">#D49F60</item>
+        <item name="c_slate">#A8BAD2</item>
+        <item name="c_violet">#A893C9</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
+</resources>

@@ -1,0 +1,9 @@
+# server3:~/Workspace/studyrhythm_server/models as it was (not copied - the models stay on the server)
+66M	models/deblur_nafnet
+15M	models/dfine_problem
+15M	models/dfine_problem_v2
+18M	models/ocr
+19G	models/qwen3_5_9b
+120M	models/sam2_ft_problem
+120M	models/sam2_ft_problem_v2
+149M	models/sam2_tiny

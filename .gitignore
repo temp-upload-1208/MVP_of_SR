@@ -1,0 +1,32 @@
+# Engagement_demo - 어느 폴더에서든 올리지 않는 것 (안전장치; 폴더마다의 .gitignore 도 따로 있음)
+__pycache__/
+*.pyc
+.venv/
+recordings/
+
+# 키
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+known_hosts
+pinging
+
+# 모델과 빌드 결과
+*.onnx
+*.pt
+*.pth
+*.safetensors
+*.tflite
+*.task
+*.gguf
+*.pyz
+
+# 실행파일 - 빌드가 최상위에 만들어 둡니다 (폴더마다의 README.md 의 '실행 방법').
+*.exe
+*.apk
+build/
+dist/
+
+# 사본을 만드는 도구의 목록 파일
+.sync_manifest

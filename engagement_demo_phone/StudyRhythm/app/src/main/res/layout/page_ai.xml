@@ -1,0 +1,380 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 문제 분석 (AI 문제 분석 until 2026-12-07 noon): what the problems the engagement was low at tell, of the session as it
+     stood when the page was opened - 몰입도가 떨어진 문제 (the problems themselves, each with its capture and 저장하기; a
+     touch shows it large), and from its foot AI 분석 (their report - 몰입도가 떨어진 문제 유형 · 몰입도가 떨어진 이유 · 권장
+     학습 전략 · 기본 개념: written by the language model on the user's server, shown the problems' pictures, or by rule
+     when the server cannot be had - Writer.kt) and 저장한 문제 (Shelf.kt), each in that card's place; in 분석용 모드,
+     캡처 상황 under it. (Until 2026-12-07 afternoon the report stood first, with 몰입도가 떨어진 문제 under it.) The two cards under the report were 분석하기's until then; the user: "현재는 문제 분석 및 유형
+     인사이트 등에 대해서 좀 더 분석결과가 치중돼있는데, 그건 오른쪽 카드로 밀어넣고 그 안에서 문제 상세 보기를 통해서 현재
+     몰입도가 떨어지는 문제 카드를 보여주도록 ... 폰에서는 그냥 네비게이션 탭으로 구분지어주면 돼". -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/page_ai"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/c_bg"
+    android:clickable="true"
+    android:fillViewport="true"
+    android:focusable="true"
+    android:visibility="gone">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="12dp">
+
+        <!-- (No title over the cards as the other pages have one: the page's name, 문제 분석, is its first card's title -
+             on the PC all of this is one card of that name.) -->
+
+        <!-- No session to tell of yet. (As high as the page leaves it; 캡처 상황 may show under it.) -->
+        <LinearLayout
+            android:id="@+id/ai_empty"
+            style="@style/Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:minHeight="220dp">
+
+            <ImageView
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_ai"
+                android:tint="?attr/c_pale" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="@string/ai_empty"
+                android:textColor="?attr/c_muted"
+                android:textSize="15sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="@string/ai_empty_sub"
+                android:textColor="?attr/c_pale"
+                android:textSize="13sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/ai_body"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <!-- 몰입도가 떨어진 문제: what the tab opens with since 2026-12-07 afternoon (the report stood over it until
+                 then) - a line on what it is for, the problems each with 저장하기, and at its foot AI 분석 and 저장한 문제:
+                 either is shown in this card's place (MainActivity.turn). -->
+            <LinearLayout
+                android:id="@+id/drops_card"
+                style="@style/Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        style="@style/ResultTitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/drops_title"
+                        android:textColor="?attr/c_slate" />
+
+                    <TextView
+                        android:id="@+id/drops_q"
+                        style="@style/Hint" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/drops_help"
+                    style="@style/HintText"
+                    android:text="@string/drops_hint" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:lineSpacingExtra="3dp"
+                    android:text="@string/drops_about"
+                    android:textColor="?attr/c_sub"
+                    android:textSize="13sp" />
+
+                <TextView
+                    android:id="@+id/drops_empty"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:paddingTop="30dp"
+                    android:paddingBottom="26dp"
+                    android:text="@string/drops_uncaptured"
+                    android:textColor="?attr/c_muted"
+                    android:textSize="14sp" />
+
+                <LinearLayout
+                    android:id="@+id/drops_list"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:orientation="vertical" />
+
+                <!-- "분석 중" while the problems' pictures are being made final (MainActivity.lowered). Until 2026-12-07
+                     noon it then said of how many of the recognised problems the engagement fell - the user: "그리고
+                     이 부분 없애줘 그냥". -->
+                <TextView
+                    android:id="@+id/drops_busy"
+                    style="@style/Label"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:textSize="12sp"
+                    android:visibility="gone" />
+
+                <!-- AI 분석, and at its right 저장한 문제 with how many there are -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:gravity="end|center_vertical"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/advice_open"
+                        style="@style/Press"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/ai_title" />
+
+                    <Button
+                        android:id="@+id/saved_open"
+                        style="@style/Quiet"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:text="@string/saved_title" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- AI 분석: the problems' report - four items, two to a tab (문제 유형 분석: 01 · 02, 학습 전략: 03 · 04), made
+                 in MainActivity.written. In 몰입도가 떨어진 문제's place while it is asked for; 닫기 (or back) leaves it. -->
+            <LinearLayout
+                android:id="@+id/advice_card"
+                style="@style/Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_ai"
+                        android:tint="?attr/c_brand" />
+
+                    <TextView
+                        style="@style/ResultTitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:text="@string/ai_title"
+                        android:textColor="?attr/c_slate" />
+
+                    <TextView
+                        android:id="@+id/ai_q"
+                        style="@style/Hint" />
+
+                    <TextView
+                        android:id="@+id/ai_state"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="10dp"
+                        android:layout_weight="1"
+                        android:gravity="end"
+                        android:textColor="?attr/c_brand_ink"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+
+                    <Button
+                        android:id="@+id/advice_close"
+                        style="@style/Press"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/close" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/ai_help"
+                    style="@style/HintText"
+                    android:text="@string/ai_hint" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/advice_kinds"
+                        android:layout_width="0dp"
+                        android:layout_height="40dp"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:includeFontPadding="false"
+                        android:text="@string/advice_kinds"
+                        android:textSize="14sp" />
+
+                    <TextView
+                        android:id="@+id/advice_ways"
+                        android:layout_width="0dp"
+                        android:layout_height="40dp"
+                        android:layout_marginStart="8dp"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:includeFontPadding="false"
+                        android:text="@string/advice_ways"
+                        android:textSize="14sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/ai_items"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+            </LinearLayout>
+
+            <!-- 저장한 문제: the problems kept with 저장하기, of this session and of earlier ones (Shelf.kt), the one kept
+                 last first. Likewise in 몰입도가 떨어진 문제's place while it is asked for. -->
+            <LinearLayout
+                android:id="@+id/saved_card"
+                style="@style/Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        style="@style/ResultTitle"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/saved_title"
+                        android:textColor="?attr/c_slate" />
+
+                    <Button
+                        android:id="@+id/saved_close"
+                        style="@style/Press"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/close" />
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:lineSpacingExtra="3dp"
+                    android:text="@string/saved_about"
+                    android:textColor="?attr/c_sub"
+                    android:textSize="13sp" />
+
+                <TextView
+                    android:id="@+id/saved_empty"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:paddingTop="30dp"
+                    android:paddingBottom="26dp"
+                    android:text="@string/saved_empty"
+                    android:textColor="?attr/c_muted"
+                    android:textSize="14sp" />
+
+                <LinearLayout
+                    android:id="@+id/saved_list"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:orientation="vertical" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- 캡처 상황 (분석용 모드 only): what was taken for the sheet and for a problem, whether or not the focus fell there
+             (for looking into it). Outside the body: it shows as soon as something was taken, before there is a score to
+             analyse. -->
+        <LinearLayout
+            android:id="@+id/taken_card"
+            style="@style/Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    style="@style/ResultTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/taken_title"
+                    android:textColor="?attr/c_slate" />
+
+                <TextView
+                    android:id="@+id/taken_q"
+                    style="@style/Hint" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/taken_help"
+                style="@style/HintText"
+                android:text="@string/taken_hint" />
+
+            <TextView
+                android:id="@+id/taken_empty"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:paddingTop="30dp"
+                android:paddingBottom="26dp"
+                android:text="@string/taken_empty"
+                android:textColor="?attr/c_muted"
+                android:textSize="14sp" />
+
+            <LinearLayout
+                android:id="@+id/taken_list"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+
+            <TextView
+                android:id="@+id/taken_looks"
+                style="@style/Label"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:lineSpacingExtra="3dp"
+                android:textSize="12sp"
+                android:visibility="gone" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

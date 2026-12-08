@@ -1,0 +1,355 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 분석하기: the session's time and engagement alone, as it stood when the page was opened (2026-12-07 noon, the user:
+     "원래 학습 리포트쪽에서는 몰입도에 대한 통계적 수치를 기반으로 리포트가 나와야 해 ... 분석에 활용된 데이터를 간략하게,
+     그리고 학습 리포트까지 ... 폰에서는 그냥 네비게이션 탭으로 구분지어주면 돼"): 분석에 활용된 데이터 (the figures, and
+     the session's course under them), AI 학습 리포트 (those figures put into words: Coach.reportStats, Writer) and 글 읽기.
+     What the problems tell - their report, 몰입도가 떨어진 문제, 캡처 상황 - is the next tab's: page_ai.xml (문제 분석).
+     The cards' titles are a step larger than elsewhere and each in an ink of its card (styles.xml: ResultTitle). -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/page_analysis"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/c_bg"
+    android:clickable="true"
+    android:fillViewport="true"
+    android:focusable="true"
+    android:visibility="gone">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="12dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:minHeight="38dp"
+            android:orientation="horizontal"
+            android:paddingStart="4dp">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:includeFontPadding="false"
+                android:text="@string/analysis_title"
+                android:textColor="?attr/c_text"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/again"
+                style="@style/Quiet"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/again" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/analysis_empty"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:paddingTop="150dp"
+            android:text="@string/analysis_empty"
+            android:textColor="?attr/c_muted"
+            android:textSize="15sp" />
+
+        <LinearLayout
+            android:id="@+id/analysis_body"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <!-- 오늘의 학습 세션 (지금까지의 학습 and 몰입도 변화, two cards, until 2026-12-07 noon; 분석에 활용된 데이터
+                 until that afternoon; the user, with the picture of such a card: "분석에 활용된 데이터를 간략하게", then
+                 "분석에 활용된 데이터를 오늘의 학습 세션으로 바꿔줘 ... 색상을 바꿔줘(대제목과, 그 바로 밑에 해당하는 부분만":
+                 its title and the line under it in teal, AI 학습 리포트's in amber - the other way round until then):
+                 the session's figures the report under it is
+                 written from, a row each - 저하 and 이탈 each by itself -, and under them its course: the score with the
+                 stretches shaded by their state, and the stretches as a band. The ring, 평균 집중 유지 and the list of
+                 집중 중단 시점 went with that: brief. The rows are made in MainActivity.analyse. -->
+            <LinearLayout
+                style="@style/Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        style="@style/ResultTitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/study_title"
+                        android:textColor="?attr/c_teal" />
+
+                    <TextView
+                        android:id="@+id/study_q"
+                        style="@style/Hint" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/study_help"
+                    style="@style/HintText"
+                    android:text="@string/study_hint" />
+
+                <!-- "총 공부 시간 · 20분", in the title's ink -->
+                <TextView
+                    android:id="@+id/study_total"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:includeFontPadding="false"
+                    android:textColor="?attr/c_teal"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:id="@+id/study_rows"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:orientation="vertical" />
+
+                <TextView
+                    style="@style/Section"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="18dp"
+                    android:text="@string/trend_title" />
+
+                <com.studyrhythm.app.ui.ChartView
+                    android:id="@+id/chart"
+                    android:layout_width="match_parent"
+                    android:layout_height="150dp"
+                    android:layout_marginTop="10dp" />
+
+                <com.studyrhythm.app.ui.BandView
+                    android:id="@+id/band"
+                    android:layout_width="match_parent"
+                    android:layout_height="38dp"
+                    android:layout_marginTop="8dp" />
+
+                <!-- (The foot "학습 통계 기반 AI 분석" is gone - 2026-12-07, the user: "하단의 학습 통계 기반 AI 분석은
+                     지워줘".) -->
+            </LinearLayout>
+
+            <!-- AI 학습 리포트: three items (오늘의 학습 요약 · 집중 패턴 진단 · 다음 학습을 위한 제안), a sentence that
+                 carries each and what follows under it - shown whole once it is written (MainActivity.studied; until
+                 2026-12-07 afternoon as the words came), "분석 중" beside the title meanwhile. Of time and engagement
+                 alone (the user: "시간과 몰입도의 측면에서만 분석하고 문제와는 별개라는거야"). -->
+            <LinearLayout
+                style="@style/Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_ai"
+                        android:tint="?attr/c_amber" />
+
+                    <TextView
+                        style="@style/ResultTitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:text="@string/report_title"
+                        android:textColor="?attr/c_amber" />
+
+                    <TextView
+                        android:id="@+id/report_q"
+                        style="@style/Hint" />
+
+                    <TextView
+                        android:id="@+id/report_state"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="end"
+                        android:textColor="?attr/c_brand_ink"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/report_help"
+                    style="@style/HintText"
+                    android:text="@string/report_hint" />
+
+                <LinearLayout
+                    android:id="@+id/report_items"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+            </LinearLayout>
+
+            <!-- 글 읽기 -->
+            <LinearLayout
+                style="@style/Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        style="@style/ResultTitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/reading_title"
+                        android:textColor="?attr/c_teal" />
+
+                    <TextView
+                        android:id="@+id/reading_q"
+                        style="@style/Hint" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/reading_help"
+                    style="@style/HintText"
+                    android:text="@string/reading_hint" />
+
+                <TextView
+                    android:id="@+id/reading_empty"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:paddingTop="30dp"
+                    android:paddingBottom="26dp"
+                    android:text="@string/reading_empty"
+                    android:textColor="?attr/c_muted"
+                    android:textSize="14sp"
+                    android:visibility="gone" />
+
+                <LinearLayout
+                    android:id="@+id/reading_body"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:orientation="horizontal">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="0.8"
+                            android:orientation="vertical">
+
+                            <TextView
+                                style="@style/Label"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/on_text" />
+
+                            <TextView
+                                android:id="@+id/on_text"
+                                style="@style/Figure"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textColor="?attr/c_focus_ink" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1.2"
+                            android:orientation="vertical">
+
+                            <TextView
+                                style="@style/Label"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/longest_read" />
+
+                            <TextView
+                                android:id="@+id/longest_read"
+                                style="@style/Figure"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                style="@style/Label"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/left_text" />
+
+                            <TextView
+                                android:id="@+id/left_text"
+                                style="@style/Figure"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <TextView
+                        style="@style/Section"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="18dp"
+                        android:text="@string/reading_flow" />
+
+                    <com.studyrhythm.app.ui.BandView
+                        android:id="@+id/reading_band"
+                        android:layout_width="match_parent"
+                        android:layout_height="38dp"
+                        android:layout_marginTop="9dp" />
+
+                    <TextView
+                        style="@style/Section"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:id="@+id/leaves_title"
+                        android:layout_marginTop="14dp"
+                        android:text="@string/leaves" />
+
+                    <TextView
+                        android:id="@+id/leave_times"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="7dp"
+                        android:lineSpacingExtra="3dp"
+                        android:textColor="?attr/c_text"
+                        android:textSize="14sp" />
+
+                    <com.studyrhythm.app.ui.LeavesView
+                        android:id="@+id/leave_rows"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="3dp" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

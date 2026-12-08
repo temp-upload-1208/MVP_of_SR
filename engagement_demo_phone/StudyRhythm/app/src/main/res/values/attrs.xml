@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The colours of the look, one attribute each: the theme chosen in 설정 (themes.xml) gives them their values, and
+     everything is drawn with them (layouts and drawables as ?attr/c_..., code through ui.ink()). The names are the PC
+     program's theme.py colours. -->
+<resources>
+    <attr name="c_bg" format="color" />
+    <attr name="c_panel" format="color" />
+    <attr name="c_inset" format="color" />
+    <attr name="c_grid" format="color" />
+    <attr name="c_text" format="color" />
+    <attr name="c_sub" format="color" />
+    <attr name="c_muted" format="color" />
+    <attr name="c_press" format="color" />
+    <attr name="c_press_line" format="color" />
+    <attr name="c_brand" format="color" />
+    <attr name="c_brand_ink" format="color" />
+    <attr name="c_brand_soft" format="color" />
+    <attr name="c_accent" format="color" />
+    <attr name="c_focus" format="color" />
+    <attr name="c_focus_ink" format="color" />
+    <attr name="c_focus_soft" format="color" />
+    <attr name="c_away" format="color" />
+    <attr name="c_away_ink" format="color" />
+    <attr name="c_away_soft" format="color" />
+    <attr name="c_away_fill" format="color" />
+    <attr name="c_warn" format="color" />
+    <attr name="c_dark" format="color" />
+    <attr name="c_pale" format="color" />
+    <!-- Four inks for the titles of the results (2026-12-07, the user: "글씨가 대제목들이 조금 더 크고, 각각 색상을 조금
+         다르게 해줬으면 해", then "폰트 크기 및 색상말야", "카드 제목은 지금 유지해줘"): fixed hues - teal #35a898, amber
+         #c9812a, blue #7a9ccb, violet #8a6fc0 -, each mixed towards the theme's text ink (30, 30, 40, 30 %) as the PC
+         program's theme.py mixes them; one set for the light themes, one for the dark. None of them is the green or the
+         red that mean 집중 and 저하.
+           a card's title (styles.xml: ResultTitle)   오늘의 학습 세션 (and the 총 공부 시간 line under it) and 글 읽기
+                                                      teal, AI 학습 리포트 amber - the first two exchanged 2026-12-07
+                                                      16:10 as on the PC -, 문제 분석's cards slate blue
+           a report's item headings                   "01 오늘의 학습 요약" teal, 02 amber, 03 slate blue, 04 (문제
+                                                      분석's report has four) violet - MainActivity.tiles -->
+    <attr name="c_teal" format="color" />
+    <attr name="c_amber" format="color" />
+    <attr name="c_slate" format="color" />
+    <attr name="c_violet" format="color" />
+</resources>

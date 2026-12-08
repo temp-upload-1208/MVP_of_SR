@@ -1,0 +1,368 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 설정 (2026-12-04, like the PC program's settings window): whether the servers are connected, how large the gaze's
+     ring is drawn, and 분석용 모드 - whether the picture shows what is read in it. (The glasses are this phone's own
+     Companion app: no address to set - the user's wish.) -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/page_settings"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/c_bg"
+    android:clickable="true"
+    android:fillViewport="true"
+    android:focusable="true"
+    android:visibility="gone">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="12dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:minHeight="38dp"
+            android:orientation="horizontal"
+            android:paddingStart="4dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:includeFontPadding="false"
+                android:text="@string/settings"
+                android:textColor="?attr/c_text"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- 연결: connected or not, nothing more (a long press on the OCR row copies this phone's key line for server3) -->
+        <LinearLayout
+            style="@style/Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp">
+
+            <TextView
+                style="@style/CardTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/connect_title" />
+
+            <LinearLayout
+                android:id="@+id/server_row"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:gravity="center_vertical"
+                android:minHeight="28dp"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:includeFontPadding="false"
+                    android:text="@string/server"
+                    android:textColor="?attr/c_text"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/server_state"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:includeFontPadding="false"
+                    android:textSize="14sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/llm_row"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:gravity="center_vertical"
+                android:minHeight="28dp"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:includeFontPadding="false"
+                    android:text="@string/llm"
+                    android:textColor="?attr/c_text"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/llm_state"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:includeFontPadding="false"
+                    android:textSize="14sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- 배경 테마: the PC program's four looks, each as a small picture of itself (MainActivity.themes()) -->
+        <LinearLayout
+            style="@style/Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp">
+
+            <TextView
+                style="@style/CardTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/theme_title" />
+
+            <LinearLayout
+                android:id="@+id/themes"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:orientation="horizontal" />
+        </LinearLayout>
+
+        <!-- 시선 표시: the ring's size, 50-150 % of the usual (the PC program's slider) -->
+        <LinearLayout
+            style="@style/Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp">
+
+            <TextView
+                style="@style/CardTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/gaze_title" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:includeFontPadding="false"
+                    android:text="@string/ring"
+                    android:textColor="?attr/c_text"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/ring_size_value"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:includeFontPadding="false"
+                    android:textColor="?attr/c_muted"
+                    android:textSize="14sp" />
+            </LinearLayout>
+
+            <SeekBar
+                android:id="@+id/ring_size"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:max="20"
+                android:progressBackgroundTint="?attr/c_grid"
+                android:progressTint="?attr/c_brand"
+                android:thumbTint="?attr/c_brand" />
+
+            <Button
+                android:id="@+id/ring_size_reset"
+                style="@style/Quiet"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="end"
+                android:layout_marginTop="8dp"
+                android:text="@string/default_value" />
+        </LinearLayout>
+
+        <!-- 인식 방식 (2026-12-05, the user: "OCR 기반인지, SAM 기반인지 rule base 기반인지 .. 선택할 수 있게 ... 폰에서는
+             설정에서 바꿀 수 있게"): how the server tells the sheet and the gaze on it (Server.kt: "quick", "surface") -->
+        <LinearLayout
+            style="@style/Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    style="@style/CardTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/method_title" />
+
+                <TextView
+                    android:id="@+id/method_q"
+                    style="@style/Hint" />
+            </LinearLayout>
+
+            <!-- One list, as the PC's box (2026-12-07, the user: "폰에서 문제 인식 방식을 여기도 리스트( 콤보박스?) 하던가
+                 해줄래?"): D-FINE · ft-SAM · OCR · 규칙기반 (MainActivity.WAYS; that afternoon: "v1들은 모두 없애줘. v2만
+                 남기되 v2를 겉으로는 보이지 않게 해주고, 콤보박스 순서를, D-Fine, ft-SAM, OCR, 규칙기반") - until then a row
+                 of buttons and a 모델 버전 row under it, then six entries with their versions -->
+            <Spinner
+                android:id="@+id/method"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/choice"
+                android:popupBackground="@drawable/field"
+                android:spinnerMode="dropdown" />
+
+            <TextView
+                android:id="@+id/method_help"
+                style="@style/HintText"
+                android:text="@string/method_hint" />
+        </LinearLayout>
+
+        <!-- 분석용 모드: the sheet, the problems' regions and the problem's name on the picture - or the gaze alone -->
+        <LinearLayout
+            style="@style/Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <CheckBox
+                    android:id="@+id/analysis_mode"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="?attr/c_brand"
+                    android:paddingStart="6dp"
+                    android:text="@string/analysis_mode"
+                    android:textColor="?attr/c_sub"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/analysis_q"
+                    style="@style/Hint" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/analysis_help"
+                style="@style/HintText"
+                android:text="@string/analysis_mode_hint" />
+        </LinearLayout>
+
+        <!-- 문제 분석 보기 (2026-12-07, the user: "설정에서 문제 분석 보기 란에서 체크박스로 두고, 이를 해제하면 애초에
+             카드가 안보이게 해줘. 그리고 캡처와 관련해서 실행도 하지 말고"): off, the 문제 분석 tab is not there and no
+             problem is captured (Session.solve) -->
+        <LinearLayout
+            style="@style/Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <CheckBox
+                    android:id="@+id/problem_view"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="?attr/c_brand"
+                    android:paddingStart="6dp"
+                    android:text="@string/problem_view"
+                    android:textColor="?attr/c_sub"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/problem_view_q"
+                    style="@style/Hint" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/problem_view_help"
+                style="@style/HintText"
+                android:text="@string/problem_view_hint" />
+        </LinearLayout>
+
+        <!-- 개발자 모드 (2026-12-07 evening): ticked, FPS 보기 and 폰 온도 보기 under it; what is ticked there is shown small
+             over the picture (MainActivity.devTick) -->
+        <LinearLayout
+            style="@style/Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <CheckBox
+                    android:id="@+id/dev_mode"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="?attr/c_brand"
+                    android:paddingStart="6dp"
+                    android:text="@string/dev_mode"
+                    android:textColor="?attr/c_sub"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/dev_mode_q"
+                    style="@style/Hint" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/dev_mode_help"
+                style="@style/HintText"
+                android:text="@string/dev_mode_hint" />
+
+            <LinearLayout
+                android:id="@+id/dev_items"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingStart="24dp"
+                android:visibility="gone">
+
+                <CheckBox
+                    android:id="@+id/dev_fps"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="?attr/c_brand"
+                    android:paddingStart="6dp"
+                    android:text="@string/dev_fps"
+                    android:textColor="?attr/c_sub"
+                    android:textSize="15sp" />
+
+                <CheckBox
+                    android:id="@+id/dev_heat"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="?attr/c_brand"
+                    android:paddingStart="6dp"
+                    android:text="@string/dev_heat"
+                    android:textColor="?attr/c_sub"
+                    android:textSize="15sp" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

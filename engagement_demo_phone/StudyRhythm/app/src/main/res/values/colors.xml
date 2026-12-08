@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The PC program's look (theme.py, the beige theme): warm-white cards on a beige page, dark-brown ink. -->
+<resources>
+    <color name="bg">#F6EFE6</color>
+    <color name="panel">#FFFDF9</color>
+    <color name="inset">#FBF5EC</color>
+    <color name="grid">#E8DCCD</color>
+    <color name="text">#3A332C</color>
+    <color name="sub">#635950</color>
+    <color name="muted">#8C7F72</color>
+    <color name="press">#F8D3B6</color>
+    <color name="press_line">#E9B089</color>
+    <color name="brand">#35A898</color>
+    <color name="brand_ink">#368B7D</color>
+    <color name="brand_soft">#DFEFE9</color>
+    <color name="accent">#7A9CCB</color>
+    <color name="focus">#5FB47A</color>
+    <color name="focus_ink">#569467</color>
+    <color name="focus_soft">#E2F0E2</color>
+    <color name="away">#C8452F</color>
+    <color name="away_ink">#A5412E</color>
+    <color name="away_soft">#F6DFD9</color>
+    <color name="away_fill">#E1988A</color>
+    <color name="warn">#C28A22</color>
+    <color name="dark">#0B0B0B</color>
+    <color name="pale">#B9B0A6</color>
+</resources>

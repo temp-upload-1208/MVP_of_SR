@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">StudyRhythm</string>
+
+    <string name="link">AI 글라스 연동</string>
+    <string name="unlink">연동 해제</string>
+    <string name="settings">설정</string>
+    <string name="address">글라스 주소</string>
+    <string name="address_hint">127.0.0.1:8080</string>
+    <string name="save">저장</string>
+    <string name="hint">?</string>
+
+    <string name="tab_main">메인</string>
+    <string name="tab_analysis">분석하기</string>
+    <!-- 문제 분석 (AI 문제 분석 until 2026-12-07 noon): the problems' side of the results, a tab of its own. -->
+    <string name="tab_ai">문제 분석</string>
+    <string name="tab_settings">설정</string>
+
+    <string name="connect_title">연결</string>
+    <string name="gaze_title">시선 표시</string>
+    <string name="ring">시선 원 크기</string>
+    <string name="default_value">기본값</string>
+    <string name="analysis_mode">분석용 모드</string>
+    <string name="method_title">인식 방식</string>
+    <string name="method_hint">문제지에서 문제를 찾고, 시선이 어느 문제 위에 있는지 판단하는 방식입니다.</string>
+    <string name="analysis_mode_hint">영상 위에 인식한 문제와 판단 과정을 표시합니다.</string>
+    <!-- 설정's 문제 분석 보기 (2026-12-07): off, no 문제 분석 tab and no capture (Session.solve). -->
+    <string name="problem_view">문제 분석 보기</string>
+    <string name="problem_view_hint">몰입도가 떨어진 문제를 캡처해 문제 분석 탭에 보여 줍니다.</string>
+    <!-- 설정's 개발자 모드 (2026-12-07 evening): FPS and the phone's temperature, small over the picture (MainActivity.devTick). -->
+    <string name="dev_mode">개발자 모드</string>
+    <string name="dev_mode_hint">화면 위에 점검용 정보를 작게 보여 줍니다.</string>
+    <string name="dev_fps">FPS 보기</string>
+    <string name="dev_heat">폰 온도 보기</string>
+
+    <string name="scene_unlinked">AI 글라스를 연동하면 표시됩니다</string>
+    <string name="scene_absent">글라스 연결 중…</string>
+    <string name="scene_waiting">영상 수신 중…</string>
+
+    <string name="state_title">현재 몰입 상태</string>
+    <string name="state_hint">시선과 눈 움직임으로 계산한 지금의 몰입도입니다. 초기화는 측정을 처음부터 다시 시작합니다.</string>
+    <string name="reset">초기화</string>
+    <string name="focused">집중</string>
+    <!-- Under the focus threshold: 저하 for a minute at most at a stretch, 이탈 once it has lasted longer (2026-12-07, the
+         user: "몰입 저하는 최대 1분이 넘어갈 경우, 아에 이탈로써 ... 지금의 이탈은 저하로 다시 표시해줘"; until then every
+         moment under the threshold was called 이탈). -->
+    <string name="low">저하</string>
+    <string name="gone">이탈</string>
+    <string name="wait_unlinked">연동 전</string>
+    <string name="wait_absent">글라스 연결 대기</string>
+    <string name="wait_off">글라스 착용 대기</string>
+    <string name="wait_baseline">측정 준비 중</string>
+    <string name="wait_signal">신호 부족</string>
+    <string name="threshold">집중 기준 %1$s</string>
+    <string name="personal_wait">개인 기준 측정 중</string>
+    <string name="input_eyes">시선 · 눈 깜빡임</string>
+    <string name="input_text">문제 위 시선</string>
+
+    <string name="analysis_title">분석하기</string>
+    <string name="again">새로 측정</string>
+    <string name="analysis_empty">분석할 학습 기록이 아직 없습니다</string>
+    <string name="analysing">분석 중…</string>
+    <string name="kind_waiting">유형 분석 중…</string>
+    <!-- 오늘의 학습 세션 (분석에 활용된 데이터 from 2026-12-07 noon until that afternoon - the user: "분석에 활용된 데이터를
+         오늘의 학습 세션으로 바꿔줘. 그리고 기존의 오늘의 학습 세션은 총 공부 시간 으로 바꾸고 그 옆에 시간 써주고, 하단의
+         학습 통계 기반 AI 분석은 지워줘"): the figures AI 학습 리포트 is written from, a row each - 순공시간 · 집중 비율 ·
+         최장 집중 · 집중 중단 · 저하 · 이탈 (the last two: low, gone above) - and the session's course under them. Worded
+         as the PC program's card. -->
+    <string name="study_title">오늘의 학습 세션</string>
+    <string name="study_hint">리포트에 쓴 학습 통계입니다. 이탈은 1분 넘게 낮은 구간입니다.</string>
+    <string name="study_session">총 공부 시간 · %1$s</string>
+    <string name="focus_time">순공시간</string>
+    <string name="share">집중 비율</string>
+    <string name="longest">최장 집중</string>
+    <string name="breaks">집중 중단</string>
+    <string name="times">%1$d회</string>
+    <string name="trend_title">몰입도 변화</string>
+    <!-- AI 학습 리포트: those figures put into words - of time and engagement alone (Coach.reportStats, Writer). -->
+    <string name="report_title">AI 학습 리포트</string>
+    <string name="report_hint">학습 시간과 몰입도 통계를 풀어 쓴 리포트입니다.</string>
+    <string name="reading_title">글 읽기</string>
+    <string name="reading_hint">시선이 문제 위에 머문 시간과 벗어난 때입니다.</string>
+    <string name="reading_empty">글을 읽은 기록이 없습니다</string>
+    <string name="on_text">문제 위 시선</string>
+    <string name="longest_read">가장 길게 읽은 시간</string>
+    <string name="left_text">글에서 벗어남</string>
+    <string name="reading_flow">읽기 흐름</string>
+    <string name="leaves">시선이 글에서 벗어난 때</string>
+    <string name="leaves_longest">시선이 글에서 벗어난 때 · 긴 %1$d번</string>
+    <string name="no_leaves">3초 넘게 벗어난 적이 없습니다</string>
+    <string name="legend_focus">집중</string>
+    <string name="legend_low">저하</string>
+    <string name="legend_gone">이탈</string>
+    <string name="legend_on">글 응시</string>
+    <string name="legend_off">벗어남</string>
+
+    <string name="drops_title">몰입도가 떨어진 문제</string>
+    <string name="drops_hint">몰입도가 떨어질 때 풀고 있던 문제입니다. 누르면 크게 봅니다.</string>
+    <!-- Under the title, always there (2026-12-07, the user: "몰입도가 떨어지는 문제 바로 하단에는, 이에 대한 간단한 설명을
+         해줘 ... 반복이 필요하다고 생각된다면 저장하기를 눌러서 추후에 반복할 수 있도록") - the PC card's words. -->
+    <string name="drops_about">몰입도가 떨어졌던 문제를 모아 두었어요. 다시 풀어 볼 문제는 저장하기를 눌러 두면 나중에 볼 수 있어요.</string>
+    <string name="keep">저장하기</string>
+    <string name="kept">저장됨</string>
+    <string name="saved_title">저장한 문제</string>
+    <string name="saved_count">저장한 문제 %1$d</string>
+    <string name="saved_about">다시 풀어 보려고 저장해 둔 문제입니다. 누르면 크게 봅니다.</string>
+    <string name="saved_empty">저장한 문제가 없습니다</string>
+    <string name="saved_at">%1$s 저장</string>
+    <string name="prev">이전</string>
+    <string name="next">다음</string>
+    <string name="close">닫기</string>
+    <string name="read_text">읽은 글</string>
+    <string name="unread">글씨가 작아 읽지 못했습니다</string>
+    <string name="bright">밝기</string>
+    <string name="finding">문제 인식 중…</string>
+    <string name="drops_none">몰입도가 떨어진 문제가 없습니다</string>
+    <string name="drops_uncaptured">캡처된 문제가 없습니다</string>
+    <string name="drop_time">몰입 저하 %1$s</string>
+
+    <string name="taken_title">캡처 상황</string>
+    <string name="taken_hint">인식한 문제지와 문제입니다.</string>
+    <string name="taken_empty">아직 잡은 것이 없습니다</string>
+    <string name="taken_sheet">문제지</string>
+    <string name="taken_sheet_note">문제지로 잡은 모습</string>
+    <string name="taken_at">%1$s에 인식</string>
+    <string name="taken_fallen">몰입 저하</string>
+    <string name="taken_chosen">고른 장면</string>
+    <string name="taken_first">인식 당시 모습</string>
+    <string name="taken_unread">읽을 수 있는 장면 없음</string>
+    <string name="sense_rules">너는 AI 글라스 카메라로 찍은 시험 문제 사진을 검사한다. 번호가 붙은 사진 하나하나에 대해, 사람이 그 사진만 보고 문제를 다시 읽을 수 있으면(무엇을 묻는 문제인지 알 수 있으면) 1, 흐리거나 잘리거나 너무 작아서 읽을 수 없으면 0으로 판정한다. 글자 몇 개가 흐려도 묻는 내용을 알 수 있으면 1이다. 문제가 아니라 화면, 손, 책상만 찍혔으면 0이다. 설명 없이, 사진의 번호 순서대로 0과 1만 쉼표로 이어 한 줄로 답한다. 예: 1,0,1</string>
+    <string name="insight_waiting">문제 분석 중…</string>
+    <string name="engaged">평균 몰입도 %1$s에서 %2$s 동안 떨어졌습니다</string>
+    <string name="engaged_only">%1$s 동안 떨어졌습니다</string>
+    <string name="engaged_least">"  ·  최저 %1$s"</string>
+    <string name="taken_looks">몰입으로 친 시선 %1$d%% (글 위 %2$d%% · 글이 아닌 문제 영역 %3$d%%)\n문제지 밖의 글이라 치지 않은 시선 %4$d%%</string>
+
+    <string name="server">서버 OCR</string>
+    <string name="server_ready">연결됨</string>
+    <string name="server_not">연결 안 됨</string>
+    <string name="llm">LLM</string>
+    <string name="copy_key">키 복사</string>
+    <string name="key_copied">복사했습니다</string>
+    <string name="key_hint">이 폰을 서버에 등록하는 키입니다.</string>
+
+    <!-- AI 분석: 문제 분석's report, shown in 몰입도가 떨어진 문제's place when its button is pressed (2026-12-07, the user:
+         "저장한 문제 왼쪽에다가 AI 분석 창을 만들어서 기존의 문제 유형 분석, 학습전략 탭을 볼 수 있도록 해줘") -->
+    <string name="ai_title">AI 분석</string>
+    <string name="advice_kinds">문제 유형 분석</string>
+    <string name="advice_ways">학습 전략</string>
+    <string name="ai_hint">몰입도가 떨어진 문제를 AI가 분석한 결과입니다.</string>
+    <string name="ai_empty">아직 분석할 학습이 없습니다</string>
+    <string name="ai_empty_sub">연동해서 학습을 잰 뒤 이 탭을 열면 리포트를 씁니다</string>
+    <string name="theme_title">배경 테마</string>
+    <string name="theme_beige">베이지</string>
+    <string name="theme_purple">퍼플</string>
+    <string name="theme_blue">블루</string>
+    <string name="theme_dark">다크</string>
+</resources>
