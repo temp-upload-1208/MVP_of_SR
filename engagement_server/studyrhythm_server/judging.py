@@ -25,7 +25,8 @@ session (the sheet, its problems, the picture held of the problem the wearer is 
               solving     문제풀이: problems are kept (reading.Reading.solving)
               quick       the gaze is judged by rule (rules.py) instead of against the lines found ("룰 판단")
               surface     the sheet is told by the paper model as well ("서버 SAM": paper.py, reading.py "Which sheet");
-                          left out - a program from before 2026-12-05 - or false: by the lines of text alone, as before
+                          left out - a program from before 2026-12-05 - or false: by the lines of text alone, as before.
+                          Not asked under learnt "det" whatever this says (2026-12-08): the detector alone
               learnt      a problem's region is cut at the gaze by the fine-tuned model ("ft-SAM": cutter.py, reading.py
                           learnt()) in the place of the rule on the lines of text; said together with surface. Left out
                           or false, or that model not there: the rule, as before (2026-12-06). "det": the same by the
@@ -425,13 +426,15 @@ class Judge(reading.Reading):
         held = self.problem(kind, str(meta.get("models") or "v1")) if kind else None       # the look names (v1 left out)
         self.held = held if held is not None and held.ready else None
         self.cutter = self.cut if self.held is not None else None
-        self.paper = self.model if meta.get("surface") else None       # (reading.py asks it only while it is there) - under
-        # "ft-SAM", "D-FINE" as well, ALWAYS since 2026-12-07 (the user: "Sam후보 확인을 켜주고, 끄는 옵션은 없애줘 그냥 항상
+        self.paper = self.model if meta.get("surface") and kind != "det" else None     # (reading.py asks it only while it
+        # is there) - under "ft-SAM" as well, ALWAYS since 2026-12-07 (the user: "Sam후보 확인을 켜주고, 끄는 옵션은 없애줘 그냥 항상
         # 켜져있는거야"): there it is the gate on candidates - asked only while the gaze is at no recognised problem, a
         # candidate taken only on what it has told a sheet look after look (reading.py look(), papered()). On the user's 14
         # recordings: problems on screens, phones, the desk 20 -> 4, on paper 13 -> 12, a look +5% (2026-12-07). (From
         # 2026-12-06 night until then it was not asked there - "그냥 sam ft를 쓰면 sam은 없어도 되는거 아냐?" - and a switch,
-        # off, tried it.)
+        # off, tried it.) Not under "D-FINE" (2026-12-08): there the detector alone says where a problem is, and the
+        # paper model is not asked whatever the program says of "surface" - the sheet is wherever its box is (reading.py
+        # rest(): sheet=True), the region asked wherever the gaze rests outside a recognised problem.
         self.show = bool(meta.get("show")) and (self.paper is not None or self.held is not None)
         self.views = meta.get("views") is not False                     # the pictures for 캡처 상황 ("sheet", "seen"): not to
         # a program that says it shows none (the PC program, 2026-12-07 - the user: "실시간으로 실행하면서 불필요한 데이터는

@@ -51,7 +51,7 @@ cat models.txt
 | `dfine_problem_v2` (·`dfine_problem`) | D-FINE nano, 직접 fine-tuning | **MVP: 문제 영역 인식** — `practice_section_ft/`에서 학습해 `5_deploy.sh`로 복사 |
 | `qwen3_5_9b` | Qwen3.5-9B (`Qwen/Qwen3.5-9B`, Apache-2.0) | **MVP: 리포트 생성** — Hugging Face에서 한 번 받아 둠 (이때만 인터넷 사용) |
 | `ocr` | PP-OCRv5 mobile (PaddleOCR, Apache-2.0)의 ONNX, RapidOCR 배포본 | 현재 코드의 보조 처리(글줄 위치). 없으면 판정 작업자가 뜨지 않음 |
-| `sam2_tiny` | SAM 2.1 Hiera-Tiny (`facebook/sam2.1-hiera-tiny`, Apache-2.0) | 현재 코드의 보조 처리(시선이 놓인 면이 종이인지 판별) |
+| `sam2_tiny` | SAM 2.1 Hiera-Tiny (`facebook/sam2.1-hiera-tiny`, Apache-2.0) | 인식 방식 SAM · ft-SAM의 종이 판별. 기본값인 D-FINE 방식에서는 묻지 않음 |
 | `sam2_ft_problem`, `sam2_ft_problem_v2`, `deblur_nafnet` | ft-SAM, NAFNet | MVP 범위 밖 (아래) — 없어도 됨 |
 
 - 접속 허용 (처음 한 번) — 스마트폰 앱의 [설정] → [키 복사]로 얻은 한 줄을 추가 (SSH 포트 8022)
@@ -71,7 +71,7 @@ ssh-keyscan -p 8022 <서버 주소>
 
 ## 핵심 기능 (studyrhythm_server)
 
-- **문제 영역 인식** — D-FINE nano(`detector.py`)가 글라스 장면(640 × 640)에서 문제 · 지문 상자를 찾고, 시선이 든 가장 확실한 상자를 지금 풀고 있는 문제로 삼음. 그 앞뒤의 보조 처리: `paper.py`(SAM 2.1 tiny — 시선이 놓인 면이 종이인지), `ocr.py`(PP-OCRv5 — 글줄 위치). 판정의 흐름은 `judging.py` · `reading.py` · `target.py`
+- **문제 영역 인식** — D-FINE nano(`detector.py`)가 글라스 장면(640 × 640)에서 문제 · 지문 상자를 찾고, 시선이 든 가장 확실한 상자를 지금 풀고 있는 문제로 삼음. 보조 처리는 `ocr.py`(PP-OCRv5 — 글줄 위치: 시트를 따라가고 문제의 글을 읽는 데 씀) 하나. `paper.py`(SAM 2.1 tiny — 종이 판별)는 D-FINE 방식에서는 묻지 않음. 판정의 흐름은 `judging.py` · `reading.py` · `target.py`
 - **시선 판정** — 앱이 0.2초마다 보내는 장면과 시선에 "시선이 문제 위에 있는가"를 답함 → 앱 몰입도의 절반(문제 위 시선 비율)
 - **AI 학습 리포트** — `vlm.py`의 Qwen3.5-9B가 앱이 문장으로 보낸 세션 통계(순공시간 · 집중 비율 · 집중 · 저하 · 이탈 구간 등)를 읽고 오늘의 학습 요약 / 집중 패턴 진단 / 다음 학습을 위한 제안을 씀. 사진은 받지 않음
 - **필요할 때만 실행** — 스마트폰 앱이 SSH로 `run.sh`를 실행하고 그 연결로 통신 (열린 포트 · HTTP · 상시 프로세스 없음). 앱이 사라지면 작업자가 스스로 끝나 GPU를 비움
@@ -87,6 +87,7 @@ ssh-keyscan -p 8022 <서버 주소>
 다음은 이 폴더에 남아 있지만 **초기 프로토타입 단계의 코드이며, 최종 MVP 범위에 포함하지 않습니다.**
 
 - **문제 캡처** — 몰입도가 떨어진 문제의 사진을 잘라 두고 문제 텍스트를 읽어 앱으로 보냄: `judging.py`의 `final` · `sight`, `reading.py`의 캡처 · 텍스트 읽기, `film.py` · `flat.py` · `blocks.py`. 앱 설정의 "문제 분석 보기"가 기본 꺼짐이라 서버도 기본으로는 캡처하지 않고, 앱에서 켜야 캡처함
+- **종이 판별** — 시선이 놓인 면이 종이인지 가려 화면 위의 글을 거르던 보조 모델(SAM 2.1 tiny): `paper.py`, `models/sam2_tiny`. 인식 방식 SAM · ft-SAM에서만 묻고, D-FINE 방식에서는 묻지 않음
 - **ft-SAM** — SAM 2.1 Hiera-Tiny를 문제 구역(마스크) 자르기로 fine-tuning한 모델: `cutter.py`, `models/sam2_ft_problem(_v2)`. 모델 폴더가 있으면 작업자 시작 때 올라가지만, 기본값인 D-FINE 방식에서는 쓰지 않음
 - **OCR 인식 방식** — `ocr.py`를 문제 구분의 주역으로 쓰던 초기 방식 (앱 설정 "인식 방식"의 OCR · 규칙기반). `ocr.py` 자체는 위의 보조 처리로 아직 쓰임
 - **문제 사진을 읽는 언어 모델 입력** — `vlm.py`의 사진(`images`) 처리. Qwen3.5-9B는 사진도 읽을 수 있지만, MVP의 AI 학습 리포트는 통계 문장만 보냄

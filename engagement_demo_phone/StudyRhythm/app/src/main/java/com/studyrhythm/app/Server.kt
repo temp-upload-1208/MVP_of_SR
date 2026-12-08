@@ -57,12 +57,13 @@ class Server(context: Context, test: String? = null) : Judge {
         val scores = JSONArray()
         for (s in ask.scores) scores.put(JSONArray().put(s[0]).put(orNull(s[1])).put(s[2]).put(orNull(s[3])))
         val way = Session.method                            // 설정's 인식 방식: OCR, SAM, ft-SAM, D-FINE or 룰
-        val paper = way == "sam" || way == "ft" || way == "det"     // (ft-SAM, D-FINE: the paper model as under SAM, and
+        val paper = way == "sam" || way == "ft"             // (ft-SAM: the paper model as under SAM. D-FINE: not asked -
+                                                            // the detector alone, 2026-12-08 - and the problems' regions by
         val solving = Session.solve                         // 설정's 문제 분석 보기: off, no problem is kept or captured
-        val meta = JSONObject().put("t", ask.t).put("gaze", gaze).put("solving", solving).put("quick", way == "rule")     // the
-            .put("surface", paper).put("learnt", if (way == "det") "det" else way == "ft")      // problems' regions by a fine-
-            .put("models", if (way == "ft" || way == "det") Session.models else "v1")      // (that model's version, 2026-12-07)
-            .put("show", paper && Session.show)             // tuned model: SAM's, or the detector's - "det", 2026-12-06 night)
+        val meta = JSONObject().put("t", ask.t).put("gaze", gaze).put("solving", solving).put("quick", way == "rule")     // a
+            .put("surface", paper).put("learnt", if (way == "det") "det" else way == "ft")      // fine-tuned model: ft-SAM's,
+            .put("models", if (way == "ft" || way == "det") Session.models else "v1")      // or the detector's - "det", 2026-12-06
+            .put("show", (paper || way == "det") && Session.show)     // night; that model's version, 2026-12-07)
             .put("fresh", ask.fresh).put("kept", ask.kept).put("scores", scores).put("burst", false)
         // (no bursts since 2026-12-07 evening - the user: "그냥 묶음 캡처 말고, 사진 한장만 보내도 될 것 같아. 캡쳐 결과가
         // 크게 의미가 없었던것 같아": the server asks for none, the problem's picture is chosen among the looks')
