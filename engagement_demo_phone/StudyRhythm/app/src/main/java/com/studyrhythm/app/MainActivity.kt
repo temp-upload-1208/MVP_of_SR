@@ -473,11 +473,12 @@ class MainActivity : Activity() {
             if (!on) view(null)
         }
         // 문제 분석 보기 (2026-12-07, the user: "설정에서 문제 분석 보기 란에서 체크박스로 두고, 이를 해제하면 애초에 카드가
-        // 안보이게 해줘. 그리고 캡처와 관련해서 실행도 하지 말고"): on unless it was turned off. Off, the 문제 분석 tab is
+        // 안보이게 해줘. 그리고 캡처와 관련해서 실행도 하지 말고"): off unless it was turned on (off by default since
+        // 2026-12-08 - outside the MVP; Session.solve). Off, the 문제 분석 tab is
         // not there and the server is told to keep and capture no problem (Session.solve -> Server.kt); the gaze on the
         // text is still judged, for the score and 글 읽기.
         val solve = findViewById<CheckBox>(R.id.problem_view)
-        solve.isChecked = settings.getBoolean("problem_view", true)
+        solve.isChecked = settings.getBoolean("problem_view", false)
         Session.solve = solve.isChecked
         tabs[2].visibility = if (Edition.PROBLEMS && Session.solve) View.VISIBLE else View.GONE
         solve.setOnCheckedChangeListener { _, on ->
