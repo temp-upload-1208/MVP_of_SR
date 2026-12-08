@@ -1,6 +1,6 @@
 # StudyRhythm — 스마트폰 앱 (Android)
 
-AI 글라스(Pupil Labs Neon)를 꽂은 스마트폰에서 지금의 몰입 상태를 보고, 측정이 끝나면 학습 통계와 AI 학습 리포트를 보는 Android 앱입니다. 몰입도는 앱이 직접 계산하고(릿지 회귀), 문제 영역 인식(D-FINE nano)과 리포트 생성(Qwen3.5-9B)은 자체 추론 서버(`engagement_server/`)에 맡깁니다. 외부 유료 API는 쓰지 않습니다.
+AI 글라스를 꽂은 스마트폰에서 지금의 몰입 상태를 보고, 측정이 끝나면 학습 통계와 AI 학습 리포트를 보는 Android 앱입니다. 몰입도는 앱이 직접 계산하고(릿지 회귀), 문제 영역 인식(D-FINE nano)과 리포트 생성(Qwen3.5-9B)은 자체 추론 서버(`engagement_server/`)에 맡깁니다. 외부 유료 API는 쓰지 않습니다.
 
 ## 실행 방법
 
@@ -75,7 +75,7 @@ _tools\android-sdk\platform-tools\adb.exe install -r StudyRhythm.apk
 - 글라스 연결 ⑤ 글라스 받기 · 사용 순서
 
 ```
-1. 스마트폰에서 Neon Companion 앱 실행 → 글라스 인식 확인
+1. 스마트폰에서 글라스 연동 앱(글라스 제조사 앱) 실행 → 글라스 인식 확인
 2. StudyRhythm에서 [AI 글라스 연동] 누르기 → 글라스 장면과 시선 표시
 3. 글라스를 쓰면 세션이 저절로 시작 → [메인]에서 몰입 상태 확인
 4. 끝나면 [분석하기] 탭 → 학습 통계와 AI 학습 리포트
