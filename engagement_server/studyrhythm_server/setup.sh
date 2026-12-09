@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# One-time setup of the OCR worker's environment on the server. Safe to run again.
+# One-time setup of the judging worker's environment on the server. Safe to run again.
 #   env/   a venv made with the python the rPPG demo server's venv is made with (the conda env's python - conda itself is
 #          not run and not changed), with --system-site-packages: it borrows that python's numpy, scipy, Pillow and the
 #          CUDA 13 / cuDNN 9 libraries PyTorch uses there. The one thing installed, into this venv only, is the GPU build

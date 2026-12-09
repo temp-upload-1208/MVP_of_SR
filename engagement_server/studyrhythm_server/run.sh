@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Run the OCR worker for one StudyRhythm program: the program starts this over SSH and talks to it through that
+# Run the judging worker for one StudyRhythm program: the program starts this over SSH and talks to it through that
 # connection (worker.py). No port, no service; nothing is fetched or sent anywhere while it runs.
 #   run.sh                  the judging worker (worker.py)
 #   run.sh llm [gpu0|gpu1]  the language model that looks at pictures (vlm.py, 2026-12-07), on that GPU (gpu0 if none)
