@@ -70,7 +70,7 @@ class Reader {
     @Synchronized
     fun note(t: Double, on: Double?, key: String? = null) {
         val before = stepped
-        val passed = if (before != null) min(max(t - before, 0.0), 3 * PERIOD) else 0.0
+        val passed = if (before != null) min(max(t - before, 0.0), SPAN) else 0.0
         stepped = if (before != null) max(t, before) else t
         place = min(RISE, max(0.0, place + (2.0 * (on ?: 0.0) - 1.0) * passed))
         marks.add(Mark(t, on, curve(place), key))
@@ -97,7 +97,7 @@ class Reader {
         val runs = ArrayList<Pair<String, Double>>()        // (key, s) of each stretch at one problem
         for ((i, mark) in mine.withIndex()) {
             val row = out[mark.key ?: continue] ?: continue
-            val step = min((if (i + 1 < mine.size) mine[i + 1].t else b) - mark.t, 3 * PERIOD)
+            val step = min((if (i + 1 < mine.size) mine[i + 1].t else b) - mark.t, SPAN)
             row.at += step
             row.on += step * (mark.on ?: 0.0)
             if (row.first == null) row.first = mark.t - a
@@ -119,7 +119,7 @@ class Reader {
         for ((i, mark) in mine.withIndex()) {
             val key = mark.key ?: continue
             if (key !in known) continue
-            val step = min((if (i + 1 < mine.size) mine[i + 1].t else b) - mark.t, 3 * PERIOD)
+            val step = min((if (i + 1 < mine.size) mine[i + 1].t else b) - mark.t, SPAN)
             if (keys.lastOrNull() == key) {
                 val run = runs.last()
                 run[1] = mark.t + step
@@ -162,7 +162,7 @@ class Reader {
     @Synchronized
     fun course(a: Double, b: Double, gap: Double = 2.0, left: Double = 3.0): Course {
         val mine = marks.filter { it.t >= a && it.t < b && it.on != null }
-        val step = 3 * PERIOD
+        val step = SPAN
         val runs = ArrayList<DoubleArray>()                 // [on text (1/0), start, end]
         for ((i, mark) in mine.withIndex()) {
             val next = if (i + 1 < mine.size) mine[i + 1].t else b
@@ -190,8 +190,9 @@ class Reader {
     }
 
     companion object {
-        const val PERIOD = 0.33             // s: the PC program's pace of looks; a look counts for three of them at most
-        const val EVERY = 0.2               // s between looks here
+        const val EVERY = 1.0               // s between looks here (0.2 until 2026-12-11)
+        const val SPAN = 1.5 * EVERY        // s a look counts for at most: the next is due in EVERY seconds, and a longer
+                                            // gap (the server slow, the glasses off) is not stretched over
         const val RISE = 12.0               // s of the gaze on text that take the settled level from nothing to all of it
         const val SHARP = 9.0               // how far the curve bends: half the level is there after a quarter of RISE
         const val NEAR = 0.12               // s: the gaze samples this near a picture's time are judged against it

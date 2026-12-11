@@ -217,14 +217,18 @@ AGAIN_ON_SHEET = 0.5                    # s before another try where a try found
                                         # (1.0 until 2026-12-07 morning)
 NOT_YET = 0.4                           # s before another try where the paper model has not told a sheet look after look yet
                                         # (papered()) - 1.0 until 2026-12-07 morning
-LEAVE = 0.5                             # s the gaze may be out of it meanwhile (a blink, a look at the margin)
+LEAVE = 1.5                             # s the gaze may be out of it meanwhile (a blink, a look at the margin): one of the
+                                        # phone's looks, which come every second (0.5 until 2026-12-11)
 FOREIGN = 6.0                           # s before text that was found not to be the target's is asked about again
 SWITCH = DWELL                          # s the gaze stays in a known problem's region before the wearer is at that problem
                                         # (the same rule; 1 s until 2026-12-06)
 THUMB = 1280                            # pixels: the longest side of a problem's picture as it is kept (gray; 640 until
                                         # 2026-12-06: the steady sight is drawn larger than one look's, to be read by)
 SMALL = 640                             # ... of the pictures that only show what was taken for what (캡처 상황)
-GAP = 0.6                               # s between two looks, at most, for them to be of one stretch (hold())
+GAP = 1.5                               # s between two looks, at most, for them to be of one stretch (hold(), arrived(), a
+                                        # rest - rest()), and how long a look counts for at most (settle(), stays(), course()):
+                                        # the phone's looks come every second (its Reader.EVERY), the program's every PERIOD
+                                        # (0.6 until 2026-12-11, and three PERIODs for a look's length)
 CALM = 0.06                             # of the picture's width a second: how fast a problem's place may move in a stretch
                                         # for print in it not to be smeared much (96 px a second) - what the looks' log says
 STILLED = 0.02                          # ... a stretch as calm as this is still: where a problem has no words to ask the
@@ -706,7 +710,7 @@ class Reading:
         """A look's step along the curve: forward for the time the gaze was on text since the last look, back for the time
         it was not (glasses off the head: not). Up, that is the logarithmic rise; down, the same curve the other way."""
         with self.lock:
-            passed = min(max(t - self.stepped, 0.0), 3 * PERIOD) if self.stepped is not None else 0.0
+            passed = min(max(t - self.stepped, 0.0), GAP) if self.stepped is not None else 0.0
             self.stepped = max(t, self.stepped) if self.stepped is not None else t
             self.place = min(RISE, max(0.0, self.place + (2.0 * (on or 0.0) - 1.0) * passed))
             return curve(self.place)
@@ -722,7 +726,7 @@ class Reading:
         out = {key: dict(key=key, problem=problem, at=0.0, on=0.0, focused=0.0, visits=0, first=None) for key, problem in known.items()}
         runs = []                                           # [key, seconds] of each stretch at one problem
         for mark, after in zip(marks, marks[1:] + [None]):
-            step = min((after.t if after is not None else b) - mark.t, 3 * PERIOD)
+            step = min((after.t if after is not None else b) - mark.t, GAP)
             row = out.get(mark.key)
             if row is None:
                 continue
@@ -752,7 +756,7 @@ class Reading:
         for mark, after in zip(marks, marks[1:] + [None]):
             if mark.key not in known:
                 continue
-            step = min((after.t if after is not None else b) - mark.t, 3 * PERIOD)
+            step = min((after.t if after is not None else b) - mark.t, GAP)
             if runs and runs[-1][0] == mark.key:
                 run = runs[-1]
                 run[2], run[3], run[4] = mark.t + step, run[3] + step * (mark.on or 0.0), run[4] + step
@@ -779,9 +783,9 @@ class Reading:
             marks = [mark for mark in self.marks if a <= mark.t < b and mark.on is not None]
         runs = []                                           # [on text, start, end]
         for mark, after in zip(marks, marks[1:] + [None]):
-            step = min((after.t if after is not None else b) - mark.t, 3 * PERIOD)
+            step = min((after.t if after is not None else b) - mark.t, GAP)
             on = mark.on >= 0.5
-            if runs and runs[-1][0] == on and mark.t - runs[-1][2] <= 3 * PERIOD + 1e-6:
+            if runs and runs[-1][0] == on and mark.t - runs[-1][2] <= GAP + 1e-6:
                 runs[-1][2] = mark.t + step
             else:
                 runs.append([on, mark.t, mark.t + step])
@@ -789,7 +793,7 @@ class Reading:
         for at, (on, start, end) in enumerate(runs):
             if not on and end - start < gap and joined and joined[-1][0] and at + 1 < len(runs) and runs[at + 1][0]:
                 on = True
-            if joined and joined[-1][0] == on and start - joined[-1][2] <= 3 * PERIOD + 1e-6:
+            if joined and joined[-1][0] == on and start - joined[-1][2] <= GAP + 1e-6:
                 joined[-1][2] = end
             else:
                 joined.append([on, start, end])
@@ -1344,11 +1348,11 @@ class Reading:
         else:
             wanted = sheet and key is None and self.maybe is None
         if not wanted:
-            if self.rested is not None and t - self.rested > 3 * PERIOD:
+            if self.rested is not None and t - self.rested > GAP:
                 self.resting = None
             return
         kind = on >= 0.5 if sheet is None else True         # the target's text, or other text: a rest on each is its own
-        if self.resting is None or kind != self.kind or (self.rested is not None and t - self.rested > 3 * PERIOD):
+        if self.resting is None or kind != self.kind or (self.rested is not None and t - self.rested > GAP):
             self.resting, self.kind = t, kind
         self.rested = t
         if t - self.resting < (PROBE if (goal.ready and kind) or sheet is not None else REST) or t < self.wait:

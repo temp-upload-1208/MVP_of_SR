@@ -5,9 +5,10 @@ import com.studyrhythm.app.BuildConfig
 /**
  * Which edition of the app this is: with the problems, or without them (the PC program's edition.py).
  *
- * PROBLEMS true (a plain build) is the app as it is: every 0.2 s a look - the scene's sharpest picture, made by a second
- * decoder in memory, and the gaze around it - goes to the user's server, which tells the sheet, its problems and the
- * gaze on them; the problems the focus fell at are captured, and the language model says of what kind they are.
+ * PROBLEMS true (a plain build) is the app as it is: every second a look (Reader.EVERY; 0.2 s until 2026-12-11) - the
+ * scene's video since the last look, and the gaze with it - goes to the user's server, which judges the sharpest frame
+ * of it and tells the sheet, its problems and the gaze on them; the problems the focus fell at are captured, and the
+ * language model says of what kind they are.
  *
  * PROBLEMS false is the app without that (2026-12-07, the user, of the glasses' frames getting fewer as a session goes
  * on: "몰입도가 낮은 문제 체크하고 LLM으로 나중에 유형분석해주는 이 기능 때문일 수도 있으니까 이 부분을 덜어낸 버전을
